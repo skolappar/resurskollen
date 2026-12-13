@@ -182,11 +182,15 @@
     overbetning: function () {
       var s = sky(true) + mark(370, '#B9A886');
       s += gras(120, 430, 22, '#8A9A6A') + gras(300, 450, 18, '#8A9A6A') + gras(700, 440, 20, '#8A9A6A');
-      s += '<ellipse cx="500" cy="400" rx="96" ry="60" fill="#EFE6D6"/>';
-      s += '<circle cx="600" cy="352" r="40" fill="#EFE6D6"/>';
-      s += '<circle cx="588" cy="344" r="7" fill="#3A322A"/><circle cx="614" cy="344" r="7" fill="#3A322A"/>';
-      s += '<rect x="430" y="440" width="18" height="52" fill="#5C5344"/><rect x="556" y="440" width="18" height="52" fill="#5C5344"/>';
-      s += '<rect x="470" y="448" width="18" height="46" fill="#5C5344"/><rect x="520" y="448" width="18" height="46" fill="#5C5344"/>';
+      /* för många djur: en hel flock på den nötta marken */
+      var faar = '<ellipse cx="500" cy="400" rx="96" ry="60" fill="#EFE6D6"/>' +
+        '<circle cx="600" cy="352" r="40" fill="#EFE6D6"/>' +
+        '<circle cx="588" cy="344" r="7" fill="#3A322A"/><circle cx="614" cy="344" r="7" fill="#3A322A"/>' +
+        '<rect x="430" y="440" width="18" height="52" fill="#5C5344"/><rect x="556" y="440" width="18" height="52" fill="#5C5344"/>' +
+        '<rect x="470" y="448" width="18" height="46" fill="#5C5344"/><rect x="520" y="448" width="18" height="46" fill="#5C5344"/>';
+      [[-350, -55, 0.55], [-80, -55, 0.55], [200, -55, 0.55], [-220, 0, 0.85], [120, 0, 0.85], [400, 5, 0.7]].forEach(function (f) {
+        s += '<g transform="translate(' + (500 + f[0]) + ' ' + (492 + f[1]) + ') scale(' + f[2] + ') translate(-500 -492)">' + faar + '</g>';
+      });
       return s;
     },
     bevattning: function () {
